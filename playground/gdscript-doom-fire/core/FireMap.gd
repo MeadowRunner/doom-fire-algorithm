@@ -1,23 +1,18 @@
 extends Node
 
+@export var width : int = 50 
+@export var height : int = 50 
+@export var target : Node2D
 
 var fire_pixels_array = []
-
-export(int) var width = 50 setget , get_width
-export(int) var height = 50 setget , get_height
-
 var max_id = 36
 
-
 var timer = Timer.new()
-
-var target
-
 
 func _ready():
 	fill()
 	
-	timer.connect("timeout", self, "calculate_fire_propagation")
+	timer.timeout.connect(calculate_fire_propagation)
 	timer.wait_time = 0.1
 	timer.one_shot = false
 	timer.autostart = true
@@ -25,42 +20,40 @@ func _ready():
 
 
 func fill():
-	var length = width * height
-	
-	for i in range(length + 1):
-		fire_pixels_array.append(0)
+	fire_pixels_array.resize(width * height + 1)
+	fire_pixels_array.fill(0)
 
 
 func calculate_fire_propagation():
 	for x in range(width):
 		for y in range(height):
-			update_fire_intensity(Vector2(x, y))
+			update_fire_intensity(Vector2i(x, y))
 	
 	target.render(self)
 
 
-func update_fire_intensity(current_pixel):
+func update_fire_intensity(current_pixel: Vector2i):
 	randomize()
-	var decay = randi()%2+1
+	var decay = randi_range(1, 2)
 	
-	if get_id(current_pixel + Vector2(0, 1)) > width * height:
+	if get_id(current_pixel + Vector2i(0, 1)) > width * height:
 		return
-	elif get_id(current_pixel - Vector2(0, 1)) < 0:
+	elif get_id(current_pixel - Vector2i(0, 1)) < 0:
 		return
 	
-	if current_pixel - Vector2(0, 1) > Vector2(0, 0):
-		var below_pixel = get_id(current_pixel - Vector2(randi()%3+0, 1))
+	if current_pixel - Vector2i(0, 1) > Vector2i(0, 0):
+		var below_pixel = get_id(current_pixel - Vector2i(randi_range(0, 2), 1))
 		fire_pixels_array[below_pixel] = get_pixel(current_pixel) - decay
 	
 	if get_pixel(current_pixel) - decay >= 0:
 		fire_pixels_array[get_id(current_pixel)] = max_id - decay
 
 
-func get_id(vec):
-	return vec.x + (height * vec.y)
+func get_id(vec: Vector2i) -> int:
+	return vec.x + (width * vec.y)
 
 
-func get_pixel(vec):
+func get_pixel(vec: Vector2i) -> int:
 	return fire_pixels_array[get_id(vec)]
 
 

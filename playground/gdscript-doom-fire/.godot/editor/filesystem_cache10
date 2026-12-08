@@ -1,0 +1,10 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1796745471
+default_env.tres::Environment::-1::1796744701::0::1::::<><><>0<>0<><>::
+Fire.gd::GDScript::8501037612567809433::1796744701::0::1::::<>Node<><>0<>0<><>::
+Fire.tscn::PackedScene::-1::1796744701::0::1::::<><><>0<>0<><>::res://Fire.gd
+icon.png::CompressedTexture2D::2264233032737055499::1796744701::1796745472::1::::<><><>0<>0<>848efcb5dc9ca89752de1c102ce195b4<>res://.godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex::
+README.md::TextFile::-1::1796744701::0::1::::<><><>0<>0<><>::
+::res://core/::1796744701
+FireMap.gd::GDScript::7355557298477042484::1796744701::0::1::::<>Node<><>0<>0<><>::
+Render.gd::GDScript::3612358130329923741::1796744701::0::1::::<>Sprite<><>0<>0<><>::

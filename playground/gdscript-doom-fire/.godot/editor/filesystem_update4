@@ -1,0 +1,5 @@
+res://Fire.tscn
+res://Fire.gd
+res://core/FireMap.gd
+res://fire_map.tscn
+res://core/Render.gd
